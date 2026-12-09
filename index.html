@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10140f" />
+    <meta name="description" content="Nadi — timer belajar fokus dengan statistik yang membuat konsistensi terlihat." />
+    <title>Nadi — Study with intention</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Nadi beranda">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>NADI</span>
+        </a>
+        <div class="topbar-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="current-date">Rabu, 11 Juni</span>
+          <button class="icon-button" id="sound-toggle" type="button" aria-pressed="true" aria-label="Matikan suara" title="Suara timer">
+            <span aria-hidden="true">◒</span>
+          </button>
+          <button class="avatar" type="button" aria-label="Profil Dimas">D</button>
+        </div>
+      </header>
+
+      <main id="top" class="dashboard">
+        <section class="welcome-row" aria-labelledby="greeting">
+          <div>
+            <p class="eyebrow">RUANG BELAJAR 01</p>
+            <h1 id="greeting">Selamat belajar, Dimas<span class="accent">.</span></h1>
+            <p class="subheading">Jaga ritmemu. Sedikit lebih dalam dari kemarin.</p>
+          </div>
+          <div class="streak-badge" aria-label="Streak belajar 7 hari">
+            <span class="streak-flame" aria-hidden="true">✦</span>
+            <span><strong id="streak-count">7</strong> hari streak</span>
+          </div>
+        </section>
+
+        <section class="main-grid" aria-label="Timer dan ringkasan belajar">
+          <article class="timer-card panel" aria-labelledby="timer-heading">
+            <div class="timer-card-top">
+              <div>
+                <p class="eyebrow">SESI SAAT INI</p>
+                <h2 id="timer-heading">Deep focus</h2>
+              </div>
+              <div class="mode-switcher" role="group" aria-label="Mode timer">
+                <button class="mode-button active" data-mode="focus" type="button">Fokus</button>
+                <button class="mode-button" data-mode="short" type="button">Istirahat</button>
+                <button class="mode-button" data-mode="long" type="button">Panjang</button>
+              </div>
+            </div>
+
+            <div class="timer-stage">
+              <div class="timer-orbit orbit-back" aria-hidden="true"></div>
+              <div class="timer-orbit orbit-front" aria-hidden="true"></div>
+              <div class="timer-readout">
+                <span class="timer-label" id="timer-label">FOCUS SESSION</span>
+                <span class="timer-value" id="timer-value" aria-live="polite">25:00</span>
+                <span class="timer-sub" id="timer-sub">Satu sesi. Satu niat.</span>
+              </div>
+            </div>
+
+            <div class="timer-actions">
+              <button class="primary-button" id="timer-toggle" type="button"><span class="button-icon" aria-hidden="true">▶</span><span id="timer-toggle-text">Mulai fokus</span></button>
+              <button class="reset-button" id="timer-reset" type="button">Reset</button>
+            </div>
+
+            <div class="timer-footer">
+              <label class="select-label" for="subject-select">SUBJEK SAAT INI
+                <select id="subject-select">
+                  <option value="Matematika">Matematika</option>
+                  <option value="Fisika">Fisika</option>
+                  <option value="Bahasa Inggris">Bahasa Inggris</option>
+                  <option value="Sejarah">Sejarah</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </label>
+              <span class="keyboard-hint"><kbd>Space</kbd> mulai / jeda</span>
+            </div>
+          </article>
+
+          <div class="side-column">
+            <article class="goal-card panel" aria-labelledby="goal-heading">
+              <div class="card-heading">
+                <div><p class="eyebrow">TARGET HARIAN</p><h2 id="goal-heading"><span id="today-hours">1j 35m</span> <small>dari <button id="target-button" class="inline-button" type="button">4j</button></small></h2></div>
+                <div class="goal-ring" id="goal-ring" role="img" aria-label="40 persen target harian"><span id="goal-percent">40%</span></div>
+              </div>
+              <div class="progress-track"><span id="goal-progress"></span></div>
+              <div class="goal-caption"><span>Masih <strong id="remaining-hours">2j 25m</strong> untuk hari ini</span><span id="goal-message">Bagus, tetap lanjut.</span></div>
+            </article>
+
+            <article class="subjects-card panel" aria-labelledby="subjects-heading">
+              <div class="card-heading compact"><div><p class="eyebrow">SUBJEK MINGGU INI</p><h2 id="subjects-heading">Papan ritme</h2></div><button class="text-button" id="add-subject" type="button">+ tambah</button></div>
+              <div class="subject-list" id="subject-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="lower-grid" aria-label="Statistik dan aktivitas">
+          <article class="stats-card panel" aria-labelledby="stats-heading">
+            <div class="card-heading compact"><div><p class="eyebrow">KONSISTENSI</p><h2 id="stats-heading">7 hari terakhir</h2></div><span class="trend-label">↗ 18% <small>vs minggu lalu</small></span></div>
+            <div class="chart-wrap">
+              <div class="chart-y" aria-hidden="true"><span>4j</span><span>2j</span><span>0</span></div>
+              <div class="bar-chart" id="bar-chart" role="img" aria-label="Grafik waktu belajar tujuh hari terakhir"></div>
+            </div>
+          </article>
+
+          <article class="leaderboard-card panel" aria-labelledby="leaderboard-heading">
+            <div class="card-heading compact"><div><p class="eyebrow">LINGKARAN BELAJAR</p><h2 id="leaderboard-heading">Temanmu hari ini</h2></div><button class="text-button" type="button" id="leaderboard-info">lihat semua</button></div>
+            <div class="leader-list">
+              <div class="leader-row"><span class="rank">01</span><span class="leader-avatar olive">A</span><span class="leader-name">Alya <small>Fokus tenang</small></span><strong>4j 12m</strong></div>
+              <div class="leader-row current"><span class="rank">02</span><span class="leader-avatar orange">D</span><span class="leader-name">Dimas <small id="leader-you-label">Itu kamu</small></span><strong id="leader-time">1j 35m</strong></div>
+              <div class="leader-row"><span class="rank">03</span><span class="leader-avatar blue">R</span><span class="leader-name">Raka <small>Mode ujian</small></span><strong>1j 20m</strong></div>
+            </div>
+            <p class="leader-note"><span aria-hidden="true">●</span> Kamu hanya butuh 45 menit lagi untuk naik ke posisi pertama.</p>
+          </article>
+        </section>
+
+        <section class="quote-strip" aria-label="Catatan hari ini">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p id="daily-quote">Konsistensi bukan tentang belajar lama. Ini tentang kembali, setiap hari.</p>
+          <span class="quote-author">— NADI NOTE  /  011</span>
+        </section>
+      </main>
+      <footer class="footer"><span>NADI / STUDY WITH INTENTION</span><span>Data tersimpan di perangkatmu · <button id="clear-data" class="text-button" type="button">reset data</button></span></footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="modal" id="target-modal">
+      <form method="dialog" id="target-form">
+        <p class="eyebrow">TARGET HARIAN</p>
+        <h2>Seberapa jauh hari ini?</h2>
+        <p class="modal-copy">Tetapkan target yang terasa menantang, tapi masih mungkin dicapai.</p>
+        <label for="target-input">Target dalam jam</label>
+        <input id="target-input" type="number" min="1" max="12" step="0.5" value="4" />
+        <div class="modal-actions"><button class="reset-button" value="cancel" type="submit">Batal</button><button class="primary-button" value="default" type="submit">Simpan target</button></div>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
