@@ -7,6 +7,7 @@
 <p align="center"><strong>Study with intention.</strong></p>
 
 <p align="center">
+  <a href="https://nadialatbelajar.vercel.app">Demo live</a> ·
   <a href="https://github.com/gathanega/study-timer-ypt">Repository</a> ·
   <a href="#menjalankan-lokal">Menjalankan lokal</a> ·
   <a href="#teknologi">Teknologi</a>
@@ -19,7 +20,8 @@
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3">
   <img src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=111111" alt="JavaScript Vanilla">
-  <img src="https://img.shields.io/badge/deploy-static%20web-0f766e?style=flat-square" alt="Static web">
+  <img src="https://img.shields.io/badge/deploy-Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Deploy Vercel">
+  <a href="https://nadialatbelajar.vercel.app"><img src="https://img.shields.io/badge/demo-nadialatbelajar.vercel.app-d8f36b?style=flat-square&labelColor=10140f" alt="Demo Nadi"></a>
 </p>
 
 Nadi adalah aplikasi penghitung waktu belajar berbasis web untuk pelajar dan mahasiswa. Aplikasi ini mengambil pola kegunaan dari YPT—timer fokus, target harian, mata pelajaran, streak, statistik, dan lingkaran belajar—lalu menyusunnya dalam antarmuka dark editorial yang tenang dan fokus.
@@ -37,6 +39,8 @@ Nadi adalah aplikasi penghitung waktu belajar berbasis web untuk pelajar dan mah
 - [Lisensi](#lisensi)
 
 ## Preview
+
+Demo tersedia di [nadialatbelajar.vercel.app](https://nadialatbelajar.vercel.app).
 
 <img src="docs/screenshots/dashboard.jpeg" alt="Dashboard Nadi dengan timer fokus, target harian, statistik belajar, dan leaderboard" width="900">
 
@@ -72,7 +76,7 @@ Layout menyesuaikan desktop dan mobile. Tombol memiliki focus state, modal targe
 
 ## Menjalankan lokal
 
-Repository ini tidak membutuhkan Node.js, framework, atau dependency tambahan.
+Repository ini tidak membutuhkan Node.js, framework, atau dependency tambahan. Versi production tersedia di [nadialatbelajar.vercel.app](https://nadialatbelajar.vercel.app).
 
 ```bash
 git clone https://github.com/gathanega/study-timer-ypt.git
@@ -140,3 +144,8 @@ Leaderboard masih menggunakan data demo. Penyimpanan masih lokal. Timer mengguna
 ## Lisensi
 
 Belum ditentukan.
+
+## Demo
+
+- Production: [nadialatbelajar.vercel.app](https://nadialatbelajar.vercel.app)
+- Repository: [github.com/gathanega/study-timer-ypt](https://github.com/gathanega/study-timer-ypt)
